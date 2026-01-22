@@ -1,0 +1,61 @@
+body {
+      background-color: #333;
+      color: snow;
+      font-family: monospace;
+}
+
+.page-layout {
+      max-width: clamp(320px, 90%, 1140px);
+      margin: auto;
+}
+
+section {
+      background-color: #464646;
+      min-height: 5rem;
+      padding: 1rem;
+
+}
+
+.comment {
+      
+     
+}
+
+.tips {
+      color: rgb(134, 172, 64);
+}
+
+.tips::before {
+      content: "Tips-> ";
+
+}
+
+h5 .comment::before {
+       content: "-> "
+      }
+
+.note {
+      color: rgb(248, 103, 103);
+}
+
+.sub-section {
+      background-color: #333;
+      padding: 1rem;
+
+      p {
+            color: rgb(196, 148, 58);
+      
+      }
+
+      p::before {
+            content: "Syntax: ";
+            font-weight: bold;
+            color: snow
+      }
+
+      .note::before {
+            content: "NOTE -> ";
+           
+      
+      }
+}

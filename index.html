@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="stylesheet" href="style.css">
+      <script src="script.js" defer></script>
+      <title>Emma-JS</title>
+</head>
+<body>
+      <div class="page-layout">
+            <h1>Emmas Javascript</h1>
+            <h4>För exempelkod och ytterligare förklaring, se script.js</h4>
+
+            <section>
+                  <h3>1. Function Syntax</h3>
+                  <div class="sub-section">
+                        <h4>Traditional function</h4>
+                        <h5 class="comment">Det traditionella sättet att skriva en funktion. <br>Lätt att hitta i koden med det tydliga namnet FUNCTION</h5>
+                        <p>function() {}</p>
+                        <h5 class="tips"><br>- Skriv allt ut syntax först för att få paranteser etc korrekt!</h5>
+                        <h5 class="note">"THIS" keyword refererar till AKTUELLT OBJECT om det anropas objectName.functionName(). <br>Om det anropas enbart med functionName() så refererar den till omgivade scope (window).</h5>
+                  </div>
+                  <div class="sub-section">
+                        <h4>Arrow function</h4>
+                        <h5 class="comment">Det modernare sättet att skiva en function som en variabel.</h5>
+                        <p>const() => {}</p>
+                        <h5 class="tips"><br> - Skriv allt ut syntax först för att få paranteser etc korrekt!</h5>
+                        <h5 class="note">"THIS" keyword refererar inte från objektet det ligger utan "ärver" THIS från omgivande scope  (oftast window).</h5>
+                  </div>
+                  <div class="sub-section">
+                        <h4>? När använda "return" och "{}" i en funktion och när inte?</h4>
+                        <h5 class="comment">Vanliga funktioner - måste ALLTID ha "{}" men inte  "return" men aldrig fel att ha med.<br>Arrow functiton - kan köras utan {}: och det du skriver efter => returneras då automatiskt. <br>Med {} måste man också skriva return.</h5>
+                        <p><br>const double = x => x * 2;  // utan return -> kallas IMPLICIT return<br>const double = x => {
+                        return x * 2;   // med return -> kallas EXPLICIT return
+                        };
+                        </p>
+                        <h5 class="tips"><br> - Använd implicit return främst i enkla enradiga uttryck<br>- För större och viktigare funktioner, använd explicit return eller traditonella funktioner för tydlighetens skull.</h5>
+                        <h5 class="note"><br>- Använd "return" när du vill returnera ett värde<br>- Skall funktionen bara göra något behövs inget "return" (tex eventhandlers, klick, uppdatera DOM etc).<br>- Finns inte "return" ges undefined i tex console (vilket inte oftast inte gör ngt).</h5>
+                  </div>
+            </section>
+            
+            <section>
+                  <h3>2. Destructuring</h3>
+                  <p>Ett sätt att plocka ut värden ur ett objekt eller en array direkt in i egna variabler i en enda rad med kod. </p>
+                  <div class="sub-section">
+                        <h4>Destructuring av ARRAYS</h4>
+                        <h5 class="comment">Om man vill plocka ut vissa värden i en ARRAY utan att behöva ange index. <br>Exemplet nedan skapar tre "nya" const variabler som heter first (för den första item i array), second (för den andra item i array) osv.</h5>
+                        <p>const [first, second, third] = arrayName</p>
+                        <h5 class="tips"><br>- Hoppa över ett item i array genom att skriva , (komma). <br>- Vill man ha ett DEFAULT value ifall ngt skulle saknas kan man ange det med tex third=mittDefaultValue</h5>
+                        <h5 class="note">Vid destructuring av en array så är det ORDNINGSFÖLJEN som styr.</h5>
+                  </div>
+                  <div class="sub-section">
+                        <h4>Destructuring av OBJECTS</h4>
+                        <h5 class="comment">Destructring av mycket vanlig för object där man vill plocka ut enskilda värden ur objektet, och sedan kunna använda dessa som nya variabler. <br>Inom {} nedan har olika KEYS från objektet angetts som sedan blir egna variabler. Efter följer namnet på objektet.
+                        </h5>
+                        <p>const { member, name, age } = person;</p>
+                        <h5 class="tips"><br>- Ange endast de keys du vill visa, du måste inte ange alla.</h5>
+                        <h5 class="note">Vid destructuring av ett objekt så styrs av det KEY man anger, ej av ordningsföljden. <br>Viktigt att stavningen är rätt och exakt som i objektet.</h5>
+                  </div>
+            </section>
+            
+            
+            <section>
+                  <h3>3. Spread- och Rest operator (...)</h3>
+                  <p>Refererar till värden så att man inte behöver skriva ut dom manuellt. Båda liknar varandra (samma syntax "...") men fungerar olika. </p>
+                  <div class="sub-section">
+                        <h4>Spread operator (...)</h4>
+                        <h5 class="comment">Tar många värden och gör dem till en samlad enhet (oftast en array).<br>Kan skicka argument till en funktion eller kopiera och merga arrayer och objekt.</h5>
+                        <p><br>const nums = [1, 2, 3];<br>
+                         Math.max(...nums); //SKICKAR ARGUMENT TILL FUNKTION</p>
+                         <p><br>const a = [1, 2];<br>
+                        const b = [3, 4];<br>
+                        const c = [...a, ...b]; //SLÅR IHOP ARRAYER [1, 2, 3, 4] 
+                         </p>
+                        <h5 class="tips"><br>- Tänk -> Spread = "sprider ut"<br>- Står "..." där tex funktion anropas? (se Math ovan) ⇒ Spread!</h5>
+                       
+                  </div>
+                  <div class="sub-section">
+                        <h4>(...) Rest operator</h4>
+                        <h5 class="comment">Tar en samlad enhet (array/objekt) och delar upp den i många värden.<br>Första exemplet nedan refererar till alla argument som sedan läggs in i funktionens parameter-parantes.
+                        </h5>
+                        <p><br>function sum(...nums) { osv.<br><br>
+                    //REFERERAR TILL ALLA ARGUMENT SOM LÄGGS I FUNKTION
+                        </p>
+                        <p><br>const [first, ...rest] = [10, 20, 30, 40];<br><br>
+                              //DESTRUCTURING AV ARRAY med rest operator
+                     
+                        </p>
+                        <p><br>const user = { id: 1, name: 'Anna', role: 'admin' };<br>
+                        const { id, ...info } = user;<br><br>
+                        
+                        //DESTRUCTURING AV OBJECT med rest operator
+                        </p>
+                        <h5 class="tips"><br>- Tänk -> Rest = "samlar ihop"<br>- Står "..." där variabler skapas, tex parameters? (se function sum ovan)⇒ Rest!</h5>
+                        
+                  </div>
+            </section>
+
+            <section>
+                  <h3>4. Methods</h3>
+                  <p>Inbyggda funktioner i javascript (som är kopplade till objekt)<br>Det finns flera hundra olika methods, nedan visas ett urval.</p>
+                  <div class="sub-section">
+                        <h4>.forEach()</h4>
+                        <h5 class="comment">Som en for-loop, hämtar  enskilda values i array direkt & kör function</h5>
+                        <p><br>const myNumbers = [2, 4, 7, 11, 14];<br><br>
+                              myNumbers.forEach(function(numbers) {<br>
+                              console.log(numbers);<br>
+                              });</p>
+                        <h5 class="tips"><br>- Använd om element endast skall loopas igenom utan att ändras eller returneras (tex navbar items).<br>- Fungerar för NODE LISTS </h5>
+                        <h5 class="note"><br>- Kan ej chainas tillsammans med andra methods.<br>- Skapar inte en ny array</h5>
+                  </div>
+
+                  <div class="sub-section">
+                        <h4>.map()</h4>
+                        <h5 class="comment">Liknar forEach() men är mer kompetent och returnerar värde till ny array.
+                        </h5>
+                        <p><br>const test = [1,2,3]<br><br>
+
+                        function showItems(arr) {<br>
+	                  return arr.map((item) => {<br>
+                        return item<br>
+                         })<br>
+                        }<br><br>
+
+                        console.log(showItems(test))</p>
+                        <p><br>// SHORT version:<br>
+                        function showItemsShort(arr) {<br>
+	                  return arr.map(item => item)<br>
+                        }<br></p>
+                        <p><br>// SHORTEST version:<BR>const showItemsShortest = (arr) => numbers.map((number) => number * 2);</p>
+                        <h5 class="tips"><br>- Använd när items i array skall ändras/modifieras i en ny array.<br>- map kan ta funktioner<br>- med endast ett uttryck kan {} och "return" utelämnas<br>- Map kan chainas/kopplas ihop med andra methods</h5>
+                        <h5 class="note"><br>- Map ändrar ej original array (muterar). </h5>
+                  </div>
+                  <div class="sub-section">
+                        <h3>.filter()</h3>
+                           <h5 class="comment">Filtrerar ut alla matchande data från  array ⇒ ny array. <br>Går igenom hela Array, returnerar alla träffar som matchar.
+                        </h5>
+                        <p><br>const numbers5 = [20, 200, 30, 45, 100, 102];<br><br>
+                        const result = numbers5.filter(n => n <= 100);<br>// Return numbers less than or equal to 100</p>
+                       
+                  </div>
+
+                  <div class="sub-section">
+                        <h3>.sort()</h3>
+                        <h5 class="comment">Sorterar element i array (M).
+                        <p><br>// Sortera array i bokstavsordning<br><br>
+                        const fruits = ["Banana", "Orange", "Apple", "Mango"];<br>
+                        fruits.sort();</p>
+                        <p><br>// Sortera number decending<br><br>
+                        const points = [40, 100, 1, 5, 25, 10];<br>
+                        points.sort(function(a, b){return b - a});</p>
+                        <h5 class="note"><br>- Strings sorterar alfabetiskt.<br>- Numbers = sort läser siffror som “strings”, 
+                        för numerisk sortering ⇒ använd den inbyggda jämförelsefunktionen:
+                        <br> STIGANDE: nums.sort((a, b) ⇒ a - b); 
+                        <br>FALLANDE: nums.sort((a, b) ⇒ b - a); </h5>
+
+                  </div>
+
+                  <div class="sub-section">
+                        <h3>.reduce()</h3>
+                        <h5 class="comment">Reducerar alla värden i array till ETT värde - kan summera, hitta max etc.
+                        <p><br>// Summera tal i array med kort arrow<br>const numbers = [1, 2, 3, 4, 5];<br>
+                      const total = numbers.reduce((acc, curr) => acc+curr, 0);</p>
+                      <p><br>// Samma som ovan med return<br>const total = numbers.reduce((acc, curr) => {<br>
+                        return acc + curr;<br>
+                        }, 0);</p>
+                        <h5 class="tips"><br>- Om reduce skall summera - ge initialt värde 0.<br>- Om reduce skall returnera ett object - lägg till {}.<br>- Om inget initialt värde ges används första item i array</h5>
+                        <h5 class="note"><br>- Reduce måste ha ett initialt värde om ngt skall summerar (0).<br>- "acc" = accumulator eller totalen som samlar ihop alla värden<br>- "curr" = current value eller nästa item i array som skall läggas till totalen.<br>- curr och acc kan ges valfria namn.<br>- Tänk på att "total" ovan inte är en egen function -> console.log(total) - utan ().</h5>
+                  </div>
+            </section>
+
+            <section>
+                  <h3>5. Classes</h3>
+
+            </section>
+
+      </div>
+</body>
+</html>
